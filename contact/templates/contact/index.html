@@ -1,0 +1,60 @@
+{% extends "global/base.html" %}
+{% load static %}
+{% block conteudo %}
+{% if contacts %}
+<div class="resposive-table">
+    <table class="contacts-table">
+        <caption class="table-caption">Contacts</caption>
+        <thead>
+            <tr class="table-row table-row-header">
+                <th class="table-header">ID</th>
+                <th class="table-header">Nome</th>
+                <th class="table-header">Sobrenome</th>
+                <th class="table-header">Phone</th>
+                <th class="table-header">E-mail</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for contact in contacts %}
+                <tr class="table-row">
+                    <td class="table-cel">
+                        <a href="{% url 'contact:detail' contact.id %}">
+                            {{ contact.id }}
+                        </a>
+                    </td>
+                    <td class="table-cel">
+                        <a href="{% url 'contact:detail' contact.id %}">
+                            {{ contact.first_name }}
+                        </a>
+                    </td>
+                    <td class="table-cel">{{ contact.last_name }}</td>
+                    <td class="table-cel">{{ contact.phone }}</td>
+                    <td class="table-cel">{{ contact.email }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<div class="pagination">
+    <span class="step-links">
+        {% if contacts.has_previous %}
+            <a href="?page=1">&laquo; Primeira</a>
+            <a href="?page={{ contacts.previous_page_number }}">Anterior</a>
+        {% endif %}
+        <span class="current">
+            Pág. {{ contacts.number }} de {{ contacts.paginator.num_pages }}.
+        </span>
+        {% if contacts.has_next %}
+            <a href="?page={{ contacts.next_page_number }}">Próxima</a>
+            <a href="?page={{ contacts.paginator.num_pages }}">Última &raquo;</a>
+        {% endif %}
+    </span>
+</div>
+{% else %}
+<div class="single-contact">
+      <h1 class="single-contact-name">
+        Nenhum contato encontrado.
+      </h1>
+    </div>
+{% endif %}
+{% endblock conteudo %}
